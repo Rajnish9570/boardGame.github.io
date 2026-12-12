@@ -1,34 +1,606 @@
-<h5>यह रहे **Cursed Crown** (बोर्ड और डाइस गेम) के पूरे नियम बहुत ही आसान हिंदी में:
 
-### 1. गेम का लक्ष्य (Goal)
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cursed Crown | Game Rules</title>
 
-* सबसे पहले अपनी गोटी (Pawn) को **Tile 1 (START)** से चलाकर **Tile 42 (CROWN / FINISH)** तक पहुँचाना है।
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 
----
+<style>
+:root {
+    --gold: #e9bd61;
+    --gold2: #ffe5a0;
+    --dark: #100e19;
+    --card: #1c1928;
+    --muted: #aaa5b6;
+    --red: #e6535d;
+    --green: #48d69a;
+}
 
-### 2. कितने लोग खेल सकते हैं? (Players)
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-* **1 Player (अकेले):** अगर आप 1 Player चुनते हैं, तो आपका मुकाबला **Computer (Crown Bot)** से होगा।
-* **2, 3 या 4 Players:** अगर आप 2, 3 या 4 चुनते हैं, तो सिर्फ आप और आपके दोस्त बारी-बारी से खेलेंगे (इसमें कंप्यूटर नहीं होगा)।
+body {
+    font-family: 'Poppins','Noto Sans Devanagari',sans-serif;
+    background:
+        radial-gradient(ellipse at top, #30213b 0%, #15121f 45%, #0c0b12 100%);
+    color: #f8f4ed;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
 
----
+body::before {
+    content: "♛";
+    position: fixed;
+    font-size: 350px;
+    color: rgba(233,189,97,.025);
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
 
-### 3. खेलने का तरीका और खास ट्विस्ट (Rules & Twists)
+.container {
+    max-width: 950px;
+    width: 92%;
+    margin: auto;
+    padding: 35px 0 60px;
+    position: relative;
+}
 
-* **पक्का नंबर चाहिए (Exact Roll):** जीतने के लिए आखिरी घर (**42**) पर पहुँचने के लिए बिल्कुल सही नंबर आना ज़रूरी है। अगर नंबर ज़्यादा आ गया, तो आपकी गोटी आगे जाकर वापस पीछे लौट आएगी।
-* **6 आने का नियम:** डाइस पर **6** आने पर आपको **1 Extra Roll** (एक और बारी) मिलेगा। लेकिन अगर लगातार **तीन बार 6** आ गया, तो आपकी बारी कट जाएगी और गोटी 6 कदम पीछे चली जाएगी।
-* **दुश्मन को पीछे भेजना (Clash):** अगर आपकी गोटी किसी दूसरे खिलाड़ी की गोटी वाले घर पर पहुँचती है, तो वह खिलाड़ी **5 कदम पीछे** चला जाएगा।
-* **सुरक्षा कवच (Shield 🛡):** इस घर पर आने से आपको एक **Shield** मिलती है। यह आपको एक बार किसी भी खतरे (Skull Trap या दूसरे खिलाड़ी के धक्के) से बचा लेती है।
-* **खोपड़ी का जाल (Skull Trap 💀 -5):** इस घर पर पैर रखते ही आपकी गोटी **5 कदम पीछे** फिसल जाएगी (अगर आपके पास Shield नहीं है)।
-* **जादुई कार्ड (Mystery Fate ❓):** इस घर पर आने से स्क्रीन पर एक कार्ड खुलेगा, जिसमें कोई भी बड़ा ट्विस्ट निकल सकता है:
-* **Quantum Swap:** आपकी और सबसे आगे चल रहे खिलाड़ी की जगह आपस में बदल जाएगी।
-* **Reverse Wind:** बाकी सभी खिलाड़ी 3-3 कदम पीछे चले जाएंगे।
-* **Cursed Chains:** आपकी अगली एक बारी (Turn) छूट जाएगी।
-* **Royal Surge:** आपकी गोटी तुरंत 4 कदम आगे बढ़ जाएगी।
-* **Fate's Favor:** आपको तुरंत एक Extra Roll मिलेगा।
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 45px;
+}
 
+.brand {
+    font-family: Cinzel,serif;
+    color: var(--gold);
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-size: 19px;
+}
 
-* **जंप और स्लाइड (▲ / ▼):**
-* **हरा तीर (▲):** आपको आगे के घर पर पहुँचा देगा।
-* **लाल तीर (▼):** आपको नीचे के घर पर गिरा देगा।</h5>
-<a href="main.html">BACK TO GAME </a>
+.badge {
+    border: 1px solid rgba(233,189,97,.4);
+    color: var(--gold2);
+    border-radius: 30px;
+    padding: 7px 15px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 42px;
+    animation: appear .8s ease;
+}
+
+.crown {
+    font-size: 65px;
+    display: inline-block;
+    filter: drop-shadow(0 0 20px rgba(233,189,97,.4));
+    animation: float 3s ease-in-out infinite;
+}
+
+.hero h1 {
+    font-family: Cinzel,serif;
+    font-size: clamp(32px,7vw,58px);
+    letter-spacing: 4px;
+    background: linear-gradient(120deg,#fff0bb,#dba947,#fff2c5);
+    -webkit-background-clip: text;
+    color: transparent;
+    margin: 10px 0;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.line {
+    width: 100px;
+    height: 2px;
+    margin: 20px auto;
+    background: linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+
+.section-title {
+    font-family: Cinzel,serif;
+    font-size: 19px;
+    color: var(--gold);
+    margin: 32px 0 17px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.section-title::after {
+    content: "";
+    height: 1px;
+    background: linear-gradient(90deg,rgba(233,189,97,.5),transparent);
+    flex: 1;
+}
+
+.rules-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.rule-card {
+    background: linear-gradient(145deg,rgba(39,34,52,.96),rgba(24,21,33,.96));
+    border: 1px solid rgba(233,189,97,.14);
+    border-radius: 16px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: .3s;
+    animation: appear .6s ease both;
+}
+
+.rule-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(233,189,97,.65);
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+.rule-card::after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    background: rgba(233,189,97,.035);
+    border-radius: 50%;
+    right: -35px;
+    top: -35px;
+}
+
+.rule-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.rule-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(233,189,97,.12);
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.rule-card h3 {
+    font-size: 15px;
+    color: var(--gold2);
+}
+
+.rule-card p {
+    color: #c5c0ce;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.highlight {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.players {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 12px;
+}
+
+.player-box {
+    background: var(--card);
+    border: 1px solid rgba(233,189,97,.2);
+    padding: 18px 8px;
+    text-align: center;
+    border-radius: 13px;
+}
+
+.player-box span {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.player-box strong {
+    font-size: 13px;
+    color: var(--gold2);
+}
+
+.player-box small {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.twist-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.twist {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    background: #1d1929;
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: 12px;
+}
+
+.twist-icon {
+    font-size: 23px;
+    width: 35px;
+    text-align: center;
+}
+
+.twist strong {
+    color: var(--gold2);
+    font-size: 13px;
+    display: block;
+}
+
+.twist small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.jump-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.jump {
+    padding: 20px;
+    background: var(--card);
+    border-radius: 14px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.07);
+}
+
+.jump span {
+    font-size: 35px;
+}
+
+.jump h3 {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.jump p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.green { color: var(--green); }
+.red { color: var(--red); }
+
+.final-card {
+    margin-top: 35px;
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg,#30233a,#1b1726);
+    border: 1px solid rgba(233,189,97,.35);
+    border-radius: 20px;
+}
+
+.final-card h2 {
+    font-family: Cinzel,serif;
+    color: var(--gold);
+    font-size: 23px;
+}
+
+.final-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 10px 0 22px;
+}
+
+.back-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 27px;
+    text-decoration: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg,#ffe3a0,#d6a13f);
+    color: #211729;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 20px rgba(233,189,97,.2);
+    transition: .3s;
+}
+
+.back-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 28px rgba(233,189,97,.35);
+}
+
+footer {
+    text-align: center;
+    color: #777181;
+    font-size: 11px;
+    margin-top: 35px;
+    letter-spacing: 1px;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:600px) {
+    .container { padding-top: 22px; }
+    .topbar { margin-bottom: 30px; }
+    .rules-grid { grid-template-columns: 1fr; }
+    .players { grid-template-columns: repeat(2,1fr); }
+    .hero h1 { letter-spacing: 2px; }
+    .section-title { font-size: 16px; }
+    .rule-card { padding: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+        <div class="brand">♛ CURSED CROWN</div>
+        <div class="badge">GAME GUIDE • 2026</div>
+    </div>
+
+    <header class="hero">
+        <div class="crown">👑</div>
+        <h1>GAME RULES</h1>
+        <div class="line"></div>
+        <p>खेल के नियम समझें और Crown के असली विजेता बनें!</p>
+    </header>
+
+    <h2 class="section-title">01. गेम का लक्ष्य</h2>
+
+    <div class="rule-card">
+        <div class="rule-head">
+            <div class="rule-icon">🏆</div>
+            <h3>THE ULTIMATE GOAL</h3>
+        </div>
+        <p>
+            सबसे पहले अपनी गोटी (Pawn) को
+            <span class="highlight">Tile 1 (START)</span> से चलाकर
+            <span class="highlight">Tile 42 (CROWN / FINISH)</span>
+            तक पहुँचाना है। जो सबसे पहले Finish करेगा, वही विजेता बनेगा!
+        </p>
+    </div>
+
+    <h2 class="section-title">02. कितने लोग खेल सकते हैं?</h2>
+
+    <div class="players">
+        <div class="player-box">
+            <span>🤖</span>
+            <strong>1 Player</strong>
+            <small>Vs Crown Bot</small>
+        </div>
+        <div class="player-box">
+            <span>👥</span>
+            <strong>2 Players</strong>
+            <small>Friends Mode</small>
+        </div>
+        <div class="player-box">
+            <span>🎮</span>
+            <strong>3 Players</strong>
+            <small>Friends Mode</small>
+        </div>
+        <div class="player-box">
+            <span>👑</span>
+            <strong>4 Players</strong>
+            <small>Friends Mode</small>
+        </div>
+    </div>
+
+    <p style="color:#aaa5b6;font-size:12px;margin-top:12px;line-height:1.8">
+        • 1 Player चुनने पर Computer (Crown Bot) आपका मुकाबला करेगा।<br>
+        • 2, 3 या 4 Players चुनने पर सभी दोस्त बारी-बारी से खेलेंगे। इसमें कंप्यूटर नहीं होगा।
+    </p>
+
+    <h2 class="section-title">03. खेलने के खास नियम</h2>
+
+    <div class="rules-grid">
+
+        <div class="rule-card">
+            <div class="rule-head">
+                <div class="rule-icon">🎲</div>
+                <h3>Exact Roll</h3>
+            </div>
+            <p>
+                Tile 42 पर पहुँचने के लिए बिल्कुल सही नंबर चाहिए।
+                नंबर ज्यादा आने पर गोटी आगे जाकर वापस पीछे लौटेगी।
+            </p>
+        </div>
+
+        <div class="rule-card">
+            <div class="rule-head">
+                <div class="rule-icon">⚅</div>
+                <h3>Six Bonus Rule</h3>
+            </div>
+            <p>
+                डाइस पर <span class="highlight">6</span> आने पर 1 Extra Roll मिलेगा।
+                लेकिन लगातार तीन बार 6 आने पर बारी कट जाएगी और गोटी 6 कदम पीछे जाएगी।
+            </p>
+        </div>
+
+        <div class="rule-card">
+            <div class="rule-head">
+                <div class="rule-icon">⚔️</div>
+                <h3>Clash Attack</h3>
+            </div>
+            <p>
+                अगर आप किसी दूसरे खिलाड़ी की गोटी वाले घर पर पहुँचते हैं,
+                तो वह खिलाड़ी <span class="highlight">5 कदम पीछे</span> चला जाएगा।
+            </p>
+        </div>
+
+        <div class="rule-card">
+            <div class="rule-head">
+                <div class="rule-icon">🛡️</div>
+                <h3>Shield Protection</h3>
+            </div>
+            <p>
+                इस घर पर आने से आपको एक Shield मिलेगी।
+                यह एक बार Skull Trap या दूसरे खिलाड़ी के धक्के से बचाएगी।
+            </p>
+        </div>
+
+        <div class="rule-card">
+            <div class="rule-head">
+                <div class="rule-icon">💀</div>
+                <h3>Skull Trap (-5)</h3>
+            </div>
+            <p>
+                इस घर पर पहुँचने पर आपकी गोटी 5 कदम पीछे फिसल जाएगी।
+                लेकिन Shield होने पर आप सुरक्षित रहेंगे।
+            </p>
+        </div>
+
+        <div class="rule-card">
+            <div class="rule-head">
+                <div class="rule-icon">❓</div>
+                <h3>Mystery Fate</h3>
+            </div>
+            <p>
+                इस घर पर आने से एक रहस्यमयी कार्ड खुलेगा।
+                उसमें कोई भी बड़ा ट्विस्ट मिल सकता है!
+            </p>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">04. Mystery Fate Cards</h2>
+
+    <div class="twist-list">
+
+        <div class="twist">
+            <div class="twist-icon">🔄</div>
+            <div>
+                <strong>Quantum Swap</strong>
+                <small>आपकी और सबसे आगे चल रहे खिलाड़ी की जगह बदल जाएगी।</small>
+            </div>
+        </div>
+
+        <div class="twist">
+            <div class="twist-icon">🌪️</div>
+            <div>
+                <strong>Reverse Wind</strong>
+                <small>बाकी सभी खिलाड़ी 3-3 कदम पीछे चले जाएंगे।</small>
+            </div>
+        </div>
+
+        <div class="twist">
+            <div class="twist-icon">⛓️</div>
+            <div>
+                <strong>Cursed Chains</strong>
+                <small>आपकी अगली एक बारी (Turn) छूट जाएगी।</small>
+            </div>
+        </div>
+
+        <div class="twist">
+            <div class="twist-icon">⚡</div>
+            <div>
+                <strong>Royal Surge</strong>
+                <small>आपकी गोटी तुरंत 4 कदम आगे बढ़ जाएगी।</small>
+            </div>
+        </div>
+
+        <div class="twist">
+            <div class="twist-icon">🍀</div>
+            <div>
+                <strong>Fate's Favor</strong>
+                <small>आपको तुरंत एक Extra Roll मिलेगा।</small>
+            </div>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">05. Jump & Slide</h2>
+
+    <div class="jump-box">
+
+        <div class="jump">
+            <span class="green">▲</span>
+            <h3 class="green">Magic Jump</h3>
+            <p>हरे तीर पर आने से आप आगे के घर पर पहुँच जाएंगे।</p>
+        </div>
+
+        <div class="jump">
+            <span class="red">▼</span>
+            <h3 class="red">Danger Slide</h3>
+            <p>लाल तीर पर आने से आप नीचे के घर पर गिर जाएंगे।</p>
+        </div>
+
+    </div>
+
+    <div class="final-card">
+        <div style="font-size:42px;margin-bottom:10px">👑</div>
+        <h2>ARE YOU READY?</h2>
+        <p>अब नियम समझ गए हैं! अपनी किस्मत आजमाइए और Cursed Crown जीतिए।</p>
+
+        <a href="index.html" class="back-btn">
+            ← BACK TO GAME
+        </a>
+    </div>
+
+    <footer>
+        © 2026 CURSED CROWN • EVERY ROLL HAS A DESTINY
+    </footer>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const cards = document.querySelectorAll(".rule-card, .twist, .jump, .player-box");
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = "1";
+                entry.target.style.transform = "translateY(0)";
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    cards.forEach(card => {
+        card.style.opacity = "0";
+        card.style.transform = "translateY(20px)";
+        card.style.transition = "opacity .6s ease, transform .6s ease";
+        observer.observe(card);
+    });
+});
+</script>
+
+</body>
+</html>
